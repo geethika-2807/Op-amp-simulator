@@ -1,0 +1,119 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Op-amp Simulator</title>
+    <style>
+        body {
+         background-color: #f0f4f8;
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        input {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        h1{
+            color: #0a0a0a;
+        }
+        #warning {
+            color: red;
+            font-weight: bold;
+        }
+        #card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 400px;
+            margin: 60px auto;
+        }
+        #results {
+            display: none;
+        }
+        #calc-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        #reset-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: white;
+            color: #2563eb;
+            border: 1px solid #2563eb;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+        
+    </style>
+</head>
+<body>
+    <div id="card">
+  <h1>Inverting amplifier</h1>
+
+  <input type="number" id="rin" placeholder="Enter Rin (kΩ)">
+  <input type="number" id="rf" placeholder="Enter Rf (kΩ)">
+  <input type="number" id="vin" placeholder="Enter Vin (V)">
+  <input type="number" id="vs" placeholder="Enter Vs (V)">
+
+<button id="calc-btn" onclick="show()">Show Value</button>
+<button id="reset-btn" onclick="resetForm()">Clear</button>
+
+  <p id="warning"></p>
+  <div id="results">
+    <p id="vout">Vout:</p>
+    <p id="Gain">Gain:</p>
+    </div>
+    </div>
+
+  <script>
+    function show() {
+      var rin = parseFloat(document.getElementById("rin").value);
+      var rf = parseFloat(document.getElementById("rf").value);
+      var vin = parseFloat(document.getElementById("vin").value);
+      var vs = parseFloat(document.getElementById("vs").value);
+      var vout = - (rf / rin) * vin ;
+      var gain = - (rf / rin);
+      if (vout > vs) {
+        vout = vs;
+      } else if (vout < -vs) {
+        vout = -vs;
+      }
+    if(vout === vs || vout === -vs) {
+    document.getElementById("warning").textContent = "Op-amp is saturated!";
+    } else {
+    document.getElementById("warning").textContent = "";
+    }
+
+      document.getElementById("vout").textContent = "Vout: " + vout.toFixed(2) + " V";
+      document.getElementById("Gain").textContent = "Gain: " + gain.toFixed(2);
+      document.getElementById("results").style.display = "block";
+
+    }
+    function resetForm() {
+    document.getElementById("rin").value = "";
+    document.getElementById("rf").value = "";
+    document.getElementById("vin").value = "";
+    document.getElementById("vs").value = "";
+    document.getElementById("warning").textContent = "";
+    document.getElementById("results").style.display = "none";
+    }
+
+  </script>
+
+</body>
+</html>
